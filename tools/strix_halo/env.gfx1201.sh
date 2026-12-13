@@ -70,7 +70,7 @@ if [ "${1:-}" = "build" ] || [ "${EXL3_BUILD:-0}" = "1" ]; then
     echo "[env.gfx1201.sh] BUILD mode: ROCM_HOME=$(basename "$_SDK") arch=$PYTORCH_ROCM_ARCH jobs=$MAX_JOBS"
 fi
 
-# --- gfx1201 runtime pins (validated 2026-12-11, doc/gfx1201-gate-report.md) ---
+# --- gfx1201 runtime pins (validated 2026-12-11 on a Radeon AI PRO R9700) ---
 # All 7 Triton RMS-norm variants hang/fault on gfx1201 + triton 3.9.0 (minimal triton
 # kernels work; the norm kernels' hsaco compiles). Code default for EXL3_TRITON_NORM is
 # 1, so it MUST be pinned off here or every first-forward stalls:
